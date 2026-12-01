@@ -46,5 +46,17 @@
       identityFile = osConfig.age.secrets.git-burner.path;
       identitiesOnly = true;
     };
+    hell = {
+      hostname = "git.hellish.dev";
+      user = "git";
+      identityFile = osConfig.age.secrets.git.path;
+      identitiesOnly = true;
+    };
+    hell-burner = {
+      hostname = "git.hellish.dev";
+      user = "git";
+      identityFile = osConfig.age.secrets.git-burner.path;
+      identitiesOnly = true;
+    };
   };
 }
