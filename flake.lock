@@ -677,11 +677,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793622516,
-        "narHash": "sha256-G4Mj24yPFwXx7WjsFKamy9S+DnuCMGfLvLV5va4eL3c=",
+        "lastModified": 1796366491,
+        "narHash": "sha256-Ew7XPiP2/Cc9q96XVBYkzFXKXJ8MpWargo8uCeRZJUo=",
         "owner": "aaryannemade",
         "repo": "opencode-nix",
-        "rev": "64226314a5188e58c6fcfe0809188c7b6285e75f",
+        "rev": "9084c640009f0e5a8585a4591255c8fe6b3b250c",
         "type": "github"
       },
       "original": {

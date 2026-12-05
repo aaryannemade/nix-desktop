@@ -98,7 +98,8 @@ in
 
     xdg.configFile."opencode/cli.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/v2/cli.json";
-      theme.name = "catppuccin";
+      theme.name = "opencode";
+      session.verbosity = "high";
       plugins = config.my.opencode.cliPlugins;
     };
   };
