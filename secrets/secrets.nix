@@ -38,6 +38,7 @@ in
   # Git SSH Keys
   "git.age".publicKeys = users ++ allHosts;
   "git-burner.age".publicKeys = users ++ allHosts;
+  "git-snehal.age".publicKeys = users ++ allHosts;
 
   # Local SSH Keys
   "nerv-centr.age".publicKeys = users ++ allHosts;

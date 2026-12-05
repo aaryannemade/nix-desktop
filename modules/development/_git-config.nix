@@ -52,10 +52,10 @@
       identityFile = osConfig.age.secrets.git.path;
       identitiesOnly = true;
     };
-    hell-burner = {
+    snehal = {
       hostname = "git.hellish.dev";
       user = "git";
-      identityFile = osConfig.age.secrets.git-burner.path;
+      identityFile = osConfig.age.secrets.git-snehal.path;
       identitiesOnly = true;
     };
   };
