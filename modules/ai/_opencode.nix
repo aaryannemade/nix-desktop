@@ -99,6 +99,8 @@ in
     xdg.configFile."opencode/cli.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/v2/cli.json";
       theme.name = "opencode";
+      scroll.speed = 1.0;
+      scroll.acceleration = false;
       session.verbosity = "high";
       plugins = config.my.opencode.cliPlugins;
     };
