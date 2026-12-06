@@ -8,6 +8,12 @@
 
 let
   opencodeUnwrapped = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+  gitIdentity = {
+    GIT_AUTHOR_NAME = "opencode";
+    GIT_AUTHOR_EMAIL = "opencode@hellish.dev";
+    GIT_COMMITTER_NAME = "opencode";
+    GIT_COMMITTER_EMAIL = "opencode@hellish.dev";
+  };
 
   # herdr decides which agent lives in a pane by looking at the pane's
   # foreground process. Nix wraps opencode (the opencode-nix package and the
@@ -35,7 +41,10 @@ let
     postBuild = ''
       wrapProgram $out/bin/opencode \
         --set HERDR_AGENT opencode \
-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.wayland ]}
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.wayland ]} \
+        ${lib.concatStringsSep " \\\n        " (
+          lib.mapAttrsToList (name: value: "--set ${name} ${lib.escapeShellArg value}") gitIdentity
+        )}
     '';
   };
 in
