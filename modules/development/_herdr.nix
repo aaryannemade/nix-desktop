@@ -202,7 +202,10 @@ in
     keys = {
       prefix = "ctrl+b";
 
-      goto = "prefix+g";
+      goto = [
+        "prefix+g"
+        "ctrl+alt+g"
+      ];
       # Keep tmux-style bindings while adding Herdr's recommended direct
       # chords. ctrl+alt is largely unused by terminals and pane programs.
       new_tab = [
@@ -257,7 +260,10 @@ in
 
       # indexed jumps
       switch_tab = "prefix+1..9";
-      switch_workspace = "prefix+shift+1..9";
+      switch_workspace = [
+        "prefix+shift+1..9"
+        "ctrl+alt+1..9"
+      ];
       focus_agent = "prefix+alt+1..9";
 
       # Custom command keybindings -> [[keys.command]]
