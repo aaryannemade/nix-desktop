@@ -35,6 +35,10 @@ in
   "minimax-api.age".publicKeys = users ++ allHosts;
   "ag-api.age".publicKeys = users ++ allHosts;
 
+  # Git identity (gitconfig fragment with [user] name/email)
+  "git-identity.age".publicKeys = users ++ allHosts;
+  "git-identity-burner.age".publicKeys = users ++ allHosts;
+
   # Git SSH Keys
   "git.age".publicKeys = users ++ allHosts;
   "git-burner.age".publicKeys = users ++ allHosts;

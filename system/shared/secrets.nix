@@ -90,6 +90,20 @@ in
     mode = "0400";
   };
 
+  # Git identity as a gitconfig fragment ([user] name/email), pulled in via
+  # programs.git.includes in modules/development/_git-config.nix.
+  age.secrets.git-identity = {
+    file = ../../secrets/git-identity.age;
+    owner = username;
+    mode = "0400";
+  };
+
+  age.secrets.git-identity-burner = {
+    file = ../../secrets/git-identity-burner.age;
+    owner = username;
+    mode = "0400";
+  };
+
   # Git SSH auth keys. Consumed by Home Manager's programs.ssh (see
   # modules/development/_git-config.nix) via osConfig.age.secrets.<name>.path.
   # Mode 0600 is required: ssh refuses to use a private key with looser perms.
