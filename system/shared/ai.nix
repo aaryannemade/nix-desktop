@@ -26,7 +26,12 @@ lib.optionalAttrs (platform == "nixos" || platform == "wsl") {
       # KV-cache VRAM vs f16 with negligible quality loss.
       OLLAMA_FLASH_ATTENTION = "1";
       OLLAMA_KV_CACHE_TYPE = "q8_0";
-      OLLAMA_ORIGINS = "*";
+      # Browser origins allowed to call the API, on top of Ollama's built-in
+      # localhost/127.0.0.1/app/file/tauri/vscode defaults. "*" let every web
+      # page you visit drive the API from your own browser (run prompts, pull
+      # or delete models). Extensions stay allowed; add other trusted web UI
+      # origins here, comma-separated.
+      OLLAMA_ORIGINS = "chrome-extension://*,moz-extension://*,safari-web-extension://*";
     };
   };
 }
