@@ -5,7 +5,7 @@
   ...
 }:
 {
-  imports = [ inputs.nvf.homeManagerModules.default ];
+  imports = [ inputs.nvf.homeModules.default ];
 
   home.packages = with pkgs; [
     #tools required for Telescope
