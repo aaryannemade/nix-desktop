@@ -1,4 +1,4 @@
-{ osConfig, ... }:
+{ ... }:
 
 # OpenAI-compatible endpoint of the hellish-dev gateway. The same gateway's
 # MCP endpoint is in modules/development/_hellish-mcp.nix.
@@ -8,7 +8,7 @@
     package = "@opencode/ai/providers/openai-compatible";
     settings = {
       baseURL = "https://llm.hellish.dev/v1";
-      apiKey = "{file:${osConfig.age.secrets.ag-api.path}}";
+      apiKey = "{file:/run/secrets/ai/ag-api}";
     };
     models = {
       "glm5.3-flash" = {

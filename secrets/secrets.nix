@@ -28,13 +28,6 @@ let
   ];
 in
 {
-  # API Keys
-  "deepseek-api.age".publicKeys = users ++ allHosts;
-  "opencode-api.age".publicKeys = users ++ allHosts;
-  "openrouter-api.age".publicKeys = users ++ allHosts;
-  "minimax-api.age".publicKeys = users ++ allHosts;
-  "ag-api.age".publicKeys = users ++ allHosts;
-
   # Git identity (gitconfig fragment with [user] name/email)
   "git-identity.age".publicKeys = users ++ allHosts;
   "git-identity-burner.age".publicKeys = users ++ allHosts;

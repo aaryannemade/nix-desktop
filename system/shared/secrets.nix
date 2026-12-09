@@ -12,26 +12,34 @@ let
   # into /run/secrets/<secret>/<key>, so what the desktops receive is decided in
   # OpenBao (policy nix-desktop), not in this repository. Adapted from
   # ~/Projects/homelab/nix-server/services/openbao-agent.nix.
+  # Folders are followed recursively: kv/nix-desktop/ai/<secret> lands in
+  # /run/secrets/ai/<secret>/<key>.
   # Files belong to the user, since home-manager programs consume them. A
   # secret's custom metadata `uid` / `gid` override the owner. Each file is
   # first created empty, so the mode is 0400 before any secret is written.
   baoUser = username;
   baoGroup = config.users.users.${username}.group;
   baoMirror = ''
-    {{- range $name := secrets "kv/metadata/nix-desktop/" }}
-    {{- if not (regexMatch "/$" $name) }}
+    {{- define "mirror" }}
+    {{- $prefix := . }}
+    {{- range $name := secrets (printf "kv/metadata/nix-desktop/%s" $prefix) }}
+    {{- if regexMatch "/$" $name }}
+    {{- template "mirror" (printf "%s%s" $prefix $name) }}
+    {{- else }}
     {{- $uid := "${baoUser}" }}{{ $gid := "${baoGroup}" }}
-    {{- with (secret (printf "kv/metadata/nix-desktop/%s" $name)).Data.custom_metadata }}
+    {{- with (secret (printf "kv/metadata/nix-desktop/%s%s" $prefix $name)).Data.custom_metadata }}
     {{- with index . "uid" }}{{ $uid = . }}{{ end }}
     {{- with index . "gid" }}{{ $gid = . }}{{ end }}
     {{- end }}
-    {{- range $key, $value := (secret (printf "kv/data/nix-desktop/%s" $name)).Data.data }}
-    {{- $path := printf "/run/secrets/%s/%s" $name $key }}
+    {{- range $key, $value := (secret (printf "kv/data/nix-desktop/%s%s" $prefix $name)).Data.data }}
+    {{- $path := printf "/run/secrets/%s%s/%s" $prefix $name $key }}
     {{- "" | writeToFile $path $uid $gid "0400" }}
     {{- $value | writeToFile $path $uid $gid "0400" }}
     {{- end }}
     {{- end }}
     {{- end }}
+    {{- end }}
+    {{- template "mirror" "" }}
   '';
 
   baoAgentConfig = (pkgs.formats.json { }).generate "openbao-agent.json" {
@@ -122,42 +130,13 @@ in
   age.ageBin = "${ageWithPlaceholderFallback}";
 
   # Decrypted at activation (tmpfs, never in store/git). Owned by the user so
-  # opencode (home-manager) can read it. The consumer references the resolved
-  # path via osConfig.age.secrets.deepseek-api.path (see modules/ai/_opencode.nix),
-  # so this stays platform-agnostic.
+  # home-manager programs can read them via osConfig.age.secrets.<name>.path.
+  # API keys come from OpenBao instead (kv/nix-desktop/ai/<name> ->
+  # /run/secrets/ai/<name>/key, see the openbao-agent service below).
   #
   # NOTE: the agenix MODULE is imported per-platform in hosts/default.nix
   # (agenix.nixosModules.default for NixOS/WSL; agenix.darwinModules.default
   # for a future macOS host). This declaration itself is shared.
-  age.secrets.deepseek-api = {
-    file = ../../secrets/deepseek-api.age;
-    owner = username;
-    mode = "0400";
-  };
-
-  age.secrets.opencode-api = {
-    file = ../../secrets/opencode-api.age;
-    owner = username;
-    mode = "0400";
-  };
-
-  age.secrets.openrouter-api = {
-    file = ../../secrets/openrouter-api.age;
-    owner = username;
-    mode = "0400";
-  };
-
-  age.secrets.minimax-api = {
-    file = ../../secrets/minimax-api.age;
-    owner = username;
-    mode = "0400";
-  };
-
-  age.secrets.ag-api = {
-    file = ../../secrets/ag-api.age;
-    owner = username;
-    mode = "0400";
-  };
 
   # Git identity as a gitconfig fragment ([user] name/email), pulled in via
   # programs.git.includes in modules/development/_git-config.nix.

@@ -1,7 +1,7 @@
-{ osConfig, ... }:
+{ ... }:
 
 {
   my.opencode.providers.opencode = {
-    settings.apiKey = "{file:${osConfig.age.secrets.opencode-api.path}}";
+    settings.apiKey = "{file:/run/secrets/ai/opencode-api}";
   };
 }

@@ -1,8 +1,8 @@
-{ osConfig, ... }:
+{ ... }:
 
 let
   gatewayUrl = "https://llm.hellish.dev/mcp/";
-  apiKey = "{file:${osConfig.age.secrets.ag-api.path}}";
+  apiKey = "{file:/run/secrets/ai/ag-api}";
 in
 {
   my.opencode.mcp.hellish-dev = {
