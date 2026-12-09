@@ -110,6 +110,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Not following our nixpkgs: upstream builds against nixos-unstable
+    # (Electron, Python 3.14), so its own pin keeps cache.nixos.org hits.
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+    };
+
   };
 
   outputs =

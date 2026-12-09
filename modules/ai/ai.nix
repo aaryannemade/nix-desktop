@@ -8,6 +8,7 @@
     ./_skills.nix
   ]
   ++ lib.optionals (platform == "nixos") [
+    ./_hermes.nix
   ]
   ++ lib.optionals (platform == "wsl") [
   ]
