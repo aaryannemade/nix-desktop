@@ -36,7 +36,8 @@
   };
 
   # SSH host aliases for multi-account git auth. Each alias points at the real
-  # host and selects the shared main or burner agenix-decrypted key. Clone or
+  # host and selects the shared main or burner key from OpenBao
+  # (kv/nix-desktop/git/<account>, key `ssh`). Clone or
   # set remotes with the alias, e.g. `git@gh:owner/repo.git`.
   #
   # identitiesOnly = true stops ssh from offering other keys in the agent first,
@@ -45,43 +46,43 @@
     gh = {
       hostname = "github.com";
       user = "git";
-      identityFile = osConfig.age.secrets.git.path;
+      identityFile = "/run/secrets/git/main/ssh";
       identitiesOnly = true;
     };
     gh-burner = {
       hostname = "github.com";
       user = "git";
-      identityFile = osConfig.age.secrets.git-burner.path;
+      identityFile = "/run/secrets/git/burner/ssh";
       identitiesOnly = true;
     };
     glab = {
       hostname = "gitlab.com";
       user = "git";
-      identityFile = osConfig.age.secrets.git.path;
+      identityFile = "/run/secrets/git/main/ssh";
       identitiesOnly = true;
     };
     glab-burner = {
       hostname = "gitlab.com";
       user = "git";
-      identityFile = osConfig.age.secrets.git-burner.path;
+      identityFile = "/run/secrets/git/burner/ssh";
       identitiesOnly = true;
     };
     hell = {
       hostname = "git.hellish.dev";
       user = "git";
-      identityFile = osConfig.age.secrets.git.path;
+      identityFile = "/run/secrets/git/main/ssh";
       identitiesOnly = true;
     };
     hell-fire = {
       hostname = "git.hellish.dev";
       user = "git";
-      identityFile = osConfig.age.secrets.git-burner.path;
+      identityFile = "/run/secrets/git/burner/ssh";
       identitiesOnly = true;
     };
     snehal = {
       hostname = "git.hellish.dev";
       user = "git";
-      identityFile = osConfig.age.secrets.git-snehal.path;
+      identityFile = "/run/secrets/git/snehal/ssh";
       identitiesOnly = true;
     };
   };

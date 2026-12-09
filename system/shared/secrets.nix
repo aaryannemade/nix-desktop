@@ -131,8 +131,8 @@ in
 
   # Decrypted at activation (tmpfs, never in store/git). Owned by the user so
   # home-manager programs can read them via osConfig.age.secrets.<name>.path.
-  # API keys come from OpenBao instead (kv/nix-desktop/ai/<name> ->
-  # /run/secrets/ai/<name>/key, see the openbao-agent service below).
+  # API keys and git SSH keys come from OpenBao instead (kv/nix-desktop/ai and
+  # kv/nix-desktop/git/<account>, see the openbao-agent service below).
   #
   # NOTE: the agenix MODULE is imported per-platform in hosts/default.nix
   # (agenix.nixosModules.default for NixOS/WSL; agenix.darwinModules.default
@@ -152,27 +152,11 @@ in
     mode = "0400";
   };
 
-  # Git SSH auth keys. Consumed by Home Manager's programs.ssh (see
-  # modules/development/_git-config.nix) via osConfig.age.secrets.<name>.path.
+  # Git SSH auth keys come from OpenBao: kv/nix-desktop/git/<account> (key
+  # `ssh`) -> /run/secrets/git/<account>/ssh, used by programs.ssh in
+  # modules/development/_git-config.nix.
+
   # Mode 0600 is required: ssh refuses to use a private key with looser perms.
-  age.secrets.git = {
-    file = ../../secrets/git.age;
-    owner = username;
-    mode = "0600";
-  };
-
-  age.secrets.git-burner = {
-    file = ../../secrets/git-burner.age;
-    owner = username;
-    mode = "0600";
-  };
-
-  age.secrets.git-snehal = {
-    file = ../../secrets/git-snehal.age;
-    owner = username;
-    mode = "0600";
-  };
-
   age.secrets.nerv-centr = {
     file = ../../secrets/nerv-centr.age;
     owner = username;
