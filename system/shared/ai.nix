@@ -26,7 +26,22 @@ lib.optionalAttrs (platform == "nixos" || platform == "wsl") {
       # KV-cache VRAM vs f16 with negligible quality loss.
       OLLAMA_FLASH_ATTENTION = "1";
       OLLAMA_KV_CACHE_TYPE = "q8_0";
-      OLLAMA_ORIGINS = "*";
+      # Origins allowed to call the API, on top of Ollama's built-in
+      # localhost/127.0.0.1/app/file/tauri/vscode defaults. "*" let every web
+      # page you visit drive the API from your own browser (run prompts, pull
+      # or delete models). Requests without an Origin header (curl, server-side
+      # proxies) are not affected by this list.
+      OLLAMA_ORIGINS = lib.concatStringsSep "," [
+        # Browser extensions (Page Assist etc.)
+        "chrome-extension://*"
+        "moz-extension://*"
+        "safari-web-extension://*"
+        # Agent gateway on the servers (proxy loom provider), any port.
+        "http://192.168.64.120"
+        "https://192.168.64.120"
+        "http://192.168.64.120:*"
+        "https://192.168.64.120:*"
+      ];
     };
   };
 }
