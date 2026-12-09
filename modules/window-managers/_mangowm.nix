@@ -20,13 +20,14 @@ let
             | select(.appid == "librewolf"
                 and (.title | startswith("Extension: (Bitwarden Password Manager)"))
                 and (.is_floating | not))
-            | "\(.id) \(.width) \(.height)"' |
-          while read -r id w h; do
+            | .id' |
+          while read -r id; do
             # Only once per window, so tiling it back by hand sticks.
             [[ "$seen" == *" $id "* ]] && continue
             seen+="$id "
             mmsg dispatch togglefloating "client,$id" >/dev/null
-            mmsg dispatch "resizewin,$((width - w)),$((height - h))" "client,$id" >/dev/null
+            # Unsigned values set a floating window's absolute size.
+            mmsg dispatch "resizewin,$width,$height" "client,$id" >/dev/null
             mmsg dispatch centerwin "client,$id" >/dev/null
           done || true
         sleep 1
