@@ -1,6 +1,6 @@
 # AGENTS.md
 
-NixOS flake (nixpkgs `nixos-26.05` + home-manager) for multiple hosts. User `aaryan`, all x86_64-linux.
+NixOS flake (nixpkgs `nixos-26.11` + home-manager) for multiple hosts. User `aaryan`, all x86_64-linux.
 
 ## Commands
 - Apply: `sudo nixos-rebuild switch --flake .#<host>` (shell alias `nrs` on each host).

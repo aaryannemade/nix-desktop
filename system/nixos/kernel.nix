@@ -6,7 +6,7 @@
 # nixpkgs pin (nixos-unstable-small), matching what its Hydra pushed to the
 # lantian cache. Kernel modules (incl. the NVIDIA driver selected in each
 # host's graphics.nix via config.boot.kernelPackages.nvidiaPackages) therefore
-# also come from that pin, not from our nixos-26.05 nixpkgs.
+# also come from that pin, not from our nixos-26.11 nixpkgs.
 #
 # x86_64-v3 (AVX2) variant: both NixOS hosts support it (wraith: i9-9900K,
 # phantom: 12th gen i7). Don't use it on a pre-Haswell CPU, it won't boot.

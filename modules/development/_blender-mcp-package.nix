@@ -19,8 +19,9 @@ python3Packages.buildPythonApplication rec {
     setuptools
     wheel
   ];
+  # Upstream pins mcp<2 (still true as of 2.5.2); nixpkgs' default mcp is 2.x.
   dependencies = with python3Packages; [
-    mcp
+    mcp_1
     httpx
   ];
 
