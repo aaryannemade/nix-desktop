@@ -80,7 +80,7 @@ in
       plugins = [
         "opencode-claude-auth@latest"
       ];
-      model = "openai/gpt-6.1-sol";
+      model = "anthropic/opus5.5";
       update = "disable";
       agents = {
         title.model = "deepseek/deepseek-v4-pro";
