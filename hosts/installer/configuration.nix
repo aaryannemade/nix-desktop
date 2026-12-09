@@ -51,5 +51,9 @@ in
 
   image.fileName = "nix-desktop-installer.iso";
 
+  # The live image never boots from a ZFS root, so opt into the 26.11
+  # default and silence the evaluation warning from installation-cd-minimal.
+  boot.zfs.forceImportRoot = false;
+
   system.stateVersion = "25.05";
 }

@@ -81,18 +81,14 @@ pkgs.writeShellApplication {
       mkdir -p "$host_dir"
 
       cat > "$host_dir/configuration.nix" <<EOF
-    { hostname, ... }:
+    { ... }:
 
     {
+      # time.timeZone and the nrs alias come from ../../configuration.nix.
       imports = [
         ../../configuration.nix
         ./hardware-configuration.nix
       ];
-
-      time.timeZone = "Asia/Calcutta";
-
-      programs.zsh.shellAliases.nrs =
-        "sudo nixos-rebuild switch --flake ~/nix-desktop#$hostname";
     }
     EOF
 

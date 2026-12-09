@@ -1,7 +1,4 @@
-{
-  hostname,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
@@ -15,19 +12,11 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  time.timeZone = "Asia/Calcutta";
-
   # Idle timeouts in seconds (noctalia): 3m lock / 5m screen off / 10m suspend.
   my.idleTimeouts = {
     lock = 180;
     screenOff = 300;
     suspend = 600;
-  };
-
-  programs = {
-    zsh.shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake ~/nix-desktop#${hostname}";
-    };
   };
 
   services = {

@@ -6,7 +6,7 @@
 
 ## Agent skills
 
-[skills-hub](https://github.com/aaryannemade/skills) owns the pinned skill sources
+[skills-hub](https://github.com/aaryannemade/agent-skills) owns the pinned skill sources
 and selection through agent-skills-nix. `modules/ai/_skills.nix` imports its
 Home Manager module and installs the selected skills on all regular hosts:
 
