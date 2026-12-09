@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  username,
   ...
 }:
 
@@ -43,7 +42,9 @@ let
       image
       graphicsDrivers
       ;
-    secretPath = config.age.secrets.protonvpn-wg.path;
+    # ProtonVPN WireGuard private key (just the base64 key, not a full .conf),
+    # from OpenBao kv/nix-desktop/network (key protonvpn-wg) via openbao-agent.
+    secretPath = "/run/secrets/network/protonvpn-wg";
     podman = config.virtualisation.podman.package;
   };
 
@@ -76,15 +77,6 @@ in
     assertion = builtins.match "[a-z0-9][a-z0-9_.-]*" name != null;
     message = "my.vpnBrowser.profiles.${name}: name must match [a-z0-9][a-z0-9_.-]*";
   }) cfg.profiles;
-
-  # ProtonVPN WireGuard private key (just the base64 key, not a full .conf).
-  # Declared here, not in system/shared/secrets.nix, so only hosts importing
-  # this service decrypt it.
-  age.secrets.protonvpn-wg = {
-    file = ../../secrets/protonvpn-wg.age;
-    owner = username;
-    mode = "0400";
-  };
 
   # Rootless containers cannot autoload kernel modules. gluetun uses
   # userspace wireguard-go on /dev/net/tun when kernel WG is unavailable.

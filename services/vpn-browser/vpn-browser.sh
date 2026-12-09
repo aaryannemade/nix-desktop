@@ -447,8 +447,8 @@ cmd_launch() {
 
   # Preflight.
   podman pod exists "$pod" && die "profile '$profile' is already running (vpn-browser --stop $profile)"
-  [[ -r "$SECRET_PATH" ]] || die "cannot read $SECRET_PATH (agenix secret protonvpn-wg missing?)"
-  [[ -s "$SECRET_PATH" ]] || die "$SECRET_PATH is empty (agenix placeholder: decryption failed on this host)"
+  [[ -r "$SECRET_PATH" ]] || die "cannot read $SECRET_PATH (OpenBao kv/nix-desktop/network not synced yet? check: systemctl status openbao-agent)"
+  [[ -s "$SECRET_PATH" ]] || die "$SECRET_PATH is empty (check kv/nix-desktop/network in OpenBao)"
   [[ -n "${WAYLAND_DISPLAY:-}" ]] || die "WAYLAND_DISPLAY is not set; run from a Wayland session"
   [[ -n "${XDG_RUNTIME_DIR:-}" ]] || die "XDG_RUNTIME_DIR is not set"
   local wl_sock="$WAYLAND_DISPLAY"
