@@ -48,6 +48,10 @@ in
   "nerv-centr.age".publicKeys = users ++ allHosts;
   "pwnagotchi.age".publicKeys = users ++ allHosts;
 
+  # OpenBao Agent AppRole login, shared by every host (ROLE_ID=..., SECRET_ID=...).
+  # Role auth/approle/role/nix-desktop in the root namespace.
+  "openbao-nix-desktop-approle.age".publicKeys = users ++ allHosts;
+
   # VPN (services/vpn-browser): ProtonVPN WireGuard private key, raw base64.
   # Only the NixOS desktops that import ../services need it.
   "protonvpn-wg.age".publicKeys = users ++ [
