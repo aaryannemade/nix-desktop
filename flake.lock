@@ -131,26 +131,6 @@
         "type": "github"
       }
     },
-    "filmcraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796623240,
-        "narHash": "sha256-Dc4CS0h5ovlSkIOwERHuj8Z1+ghISGOc1nF53odlh6M=",
-        "owner": "mistaquame",
-        "repo": "filmcraft-flake",
-        "rev": "f1fb180781053745b2b39eb733f9ac9cda5aab2c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mistaquame",
-        "repo": "filmcraft-flake",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -772,7 +752,6 @@
         "affine": "affine",
         "agenix": "agenix",
         "blender-cuda": "blender-cuda",
-        "filmcraft": "filmcraft",
         "helium": "helium",
         "herdr": "herdr",
         "home-manager": "home-manager",
