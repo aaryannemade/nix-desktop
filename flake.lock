@@ -57,6 +57,22 @@
         "type": "github"
       }
     },
+    "basic-memory": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796770290,
+        "narHash": "sha256-yGjure/R14+TZConB7wCzzQPtvrb42DjWTU3G5SryT4=",
+        "owner": "basicmachines-co",
+        "repo": "basic-memory",
+        "rev": "ad3694e01e547f50ec50cec477b377933471f281",
+        "type": "github"
+      },
+      "original": {
+        "owner": "basicmachines-co",
+        "repo": "basic-memory",
+        "type": "github"
+      }
+    },
     "blender-cuda": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -782,6 +798,7 @@
       "inputs": {
         "agent-skills": "agent-skills",
         "anthropic-skills": "anthropic-skills",
+        "basic-memory": "basic-memory",
         "caveman": "caveman",
         "nixpkgs": [
           "nixpkgs"
@@ -789,17 +806,17 @@
         "playwright-skill": "playwright-skill"
       },
       "locked": {
-        "lastModified": 1793628758,
-        "narHash": "sha256-gsxGqopJqvq6pThH3BOcB9JfLhasJCC5wQwDlzNa7Yc=",
-        "owner": "aaryannemade",
-        "repo": "agent-skills",
-        "rev": "9ad767f782f91f59380b8c33faffa3a17a4b2b35",
-        "type": "github"
+        "lastModified": 1796929754,
+        "narHash": "sha256-mHTYEWGt8XaVpWKF8uz9LRY0ds67N9DWA29+ucUdE+U=",
+        "ref": "refs/heads/master",
+        "rev": "0e5fee43287516ef8ac962dab1f8a468a7350677",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://git.hellish.dev/adg/agent-skills"
       },
       "original": {
-        "owner": "aaryannemade",
-        "repo": "agent-skills",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.hellish.dev/adg/agent-skills"
       }
     },
     "systems": {

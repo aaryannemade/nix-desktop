@@ -91,7 +91,7 @@
     };
 
     skills-hub = {
-      url = "github:aaryannemade/agent-skills";
+      url = "git+https://git.hellish.dev/adg/agent-skills";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
