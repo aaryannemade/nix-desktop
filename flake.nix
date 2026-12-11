@@ -72,7 +72,7 @@
     };
 
     opencode = {
-      url = "github:aaryannemade/opencode-nix";
+      url = "git+https://git.hellish.dev/nix-flakes/opencode-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

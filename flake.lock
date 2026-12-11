@@ -700,17 +700,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796482776,
-        "narHash": "sha256-WAlYtw5zbNDqMDM2kAZlWKKxCTc7aAkZNTTJzGOlBZs=",
-        "owner": "aaryannemade",
-        "repo": "opencode-nix",
-        "rev": "1e4b219550025de532b0bbb7c071d125fd32878d",
-        "type": "github"
+        "lastModified": 1796882454,
+        "narHash": "sha256-7blyHLK4yrod6P1CC0Gi1KtzNu5nbO4zUJD0qtPFx6U=",
+        "ref": "refs/heads/main",
+        "rev": "3f35bf4b518ed4b05d1358005a189da4f2085b84",
+        "revCount": 20,
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/opencode-nix"
       },
       "original": {
-        "owner": "aaryannemade",
-        "repo": "opencode-nix",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/opencode-nix"
       }
     },
     "opendeck-nix": {
