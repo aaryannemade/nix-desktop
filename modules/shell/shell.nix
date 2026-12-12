@@ -12,7 +12,7 @@
     ./_ssh.nix
   ]
   ++ lib.optionals (platform == "nixos") [
-    ./_rex.nix
+    ./_rex-server.nix
   ]
   ++ lib.optionals (platform == "wsl") [
   ]
