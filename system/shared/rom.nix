@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  unstablePkgs,
   ...
 }:
 
@@ -13,17 +14,37 @@
 # ROM_WRAPPER_ACTIVE marks processes already being monitored, so nested calls
 # (nixos-rebuild running nix) never go through rom twice.
 let
-  rom = lib.getExe pkgs.rom;
+  # Unstable tracks rom releases; stable lags behind.
+  romPkg = unstablePkgs.rom;
+  rom = lib.getExe romPkg;
   awk = lib.getExe pkgs.gawk;
   true' = lib.getExe' pkgs.coreutils "true";
   realNix = lib.getExe' config.nix.package "nix";
   realNixosRebuild = lib.getExe' config.system.build.nixos-rebuild "nixos-rebuild";
 
-  # Routine nixos-rebuild and activation messages. Lines mentioning a warning,
-  # error or failure are always kept.
+  # Nix's own records (@nix) go to rom untouched, except the "Using saved
+  # setting" notices. With -v activate=1, routine nixos-rebuild and activation
+  # messages are dropped too, including the switch-to-configuration unit's
+  # journal (systemd-run, GRUB, os-prober). Apart from the fixed os-prober
+  # notice, lines mentioning a warning, error or failure are always kept.
   quietFilter = pkgs.writeText "rom-quiet.awk" ''
+    /^@nix / {
+      if ($0 ~ /"action":"msg"/ && $0 ~ /"msg":"Using saved setting for /) next
+      print; fflush(); next
+    }
+    !activate { print; fflush(); next }
+    /^Warning: os-prober will be executed to detect other bootable partitions\.$/ { next }
+    /^Its output will be used to detect bootable binaries on them and create new boot entries\.$/ { next }
+    /^lsblk: \/dev\/mapper\/.*: No such file or directory$/ { next }
     tolower($0) ~ /warn|error|fail/ { print; fflush(); next }
     /^(building the system configuration|activating the configuration|setting up \/etc|reloading user units for |restarting sysinit-reactivation\.target|Using saved setting |Checking switch inhibitors|Done\. The new configuration is )/ { next }
+    /^(Starting|Started) \[systemd-run\] / { next }
+    /^nixos-rebuild-switch-to-configuration\.service: (Deactivated successfully\.|Consumed .*)$/ { next }
+    /^(switching to|finished switching to) system configuration / { next }
+    /^updating GRUB 2 menu\.\.\.$/ { next }
+    /^Found .* on \/dev\// { next }
+    /^result: \/dev\// { next }
+    /^appears to be an automatic reference taken from another menu\.lst$/ { next }
     /^(stopping|starting|restarting|reloading) the following (user )?units: / { next }
     /^(the following new units were started|NOT restarting the following changed units): / { next }
     /^\[agenix\] / { next }
@@ -74,20 +95,16 @@ let
         sudo -v
       fi
 
-      set +e
+      activate=0
       case $action in
-        switch | boot | test)
-          ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 \
-            | ${awk} -f ${quietFilter} \
-            | ${rom} --log-lines=0
-          exit_with "''${PIPESTATUS[@]}"
-          ;;
-        *)
-          ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 \
-            | ${rom} --log-lines=0
-          exit_with "''${PIPESTATUS[@]}"
-          ;;
+        switch | boot | test) activate=1 ;;
       esac
+
+      set +e
+      ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 \
+        | ${awk} -v activate="$activate" -f ${quietFilter} \
+        | ${rom} --log-lines=0
+      exit_with "''${PIPESTATUS[@]}"
     '';
   };
 
@@ -129,7 +146,9 @@ let
         out=$(mktemp -t nix-rom.XXXXXX)
         trap 'rm -f "$out"' EXIT
         set +e
-        ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 >"$out" | ${rom}
+        ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 >"$out" \
+          | ${awk} -f ${quietFilter} \
+          | ${rom}
         local -a status=("''${PIPESTATUS[@]}")
         cat "$out"
         exit_with "''${status[@]}"
@@ -139,12 +158,15 @@ let
       # with the terminal untouched (dev shells and programs stay interactive).
       prebuild() {
         set +e
-        ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 >/dev/null | ${rom}
+        ROM_WRAPPER_ACTIVE=1 "$real" --log-format internal-json "$@" 2>&1 >/dev/null \
+          | ${awk} -f ${quietFilter} \
+          | ${rom}
         local -a status=("''${PIPESTATUS[@]}")
         set -e
-        if [[ ''${status[0]} -ne 0 || ''${status[1]} -ne 0 ]]; then
-          exit_with "''${status[@]}"
-        fi
+        local s
+        for s in "''${status[@]}"; do
+          if [[ $s -ne 0 ]]; then exit_with "''${status[@]}"; fi
+        done
       }
 
       # Arguments before --command/-c (or --), with the subcommand replaced.
@@ -215,7 +237,7 @@ let
 in
 {
   environment.systemPackages = [
-    pkgs.rom
+    romPkg
     (lib.hiPrio nixosRebuildWrapper)
     (lib.hiPrio nixWrapper)
   ];
