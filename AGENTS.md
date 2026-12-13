@@ -3,7 +3,7 @@
 NixOS flake (nixpkgs `nixos-26.11` + home-manager) for multiple hosts. User `aaryan`, all x86_64-linux.
 
 ## Commands
-- Apply: `sudo nixos-rebuild switch --flake .#<host>` (shell alias `nrs` on each host).
+- Apply: `sudo nixos-rebuild switch --flake .#<host>`, or the shell alias `nrs` on each host (runs `nh os switch ~/nix-desktop#<host>`).
 - Cheap check without building: `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`.
 - Format: `nix fmt` (runs `nixfmt` over every `*.nix`).
 - No tests and no CI on push. The only workflow (`.github/workflows/build-images.yml`) is a manual image release.
