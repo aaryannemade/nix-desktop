@@ -7,6 +7,7 @@
     ./_hellish-mcp.nix
     ./_herdr.nix
     ./_neovim-config.nix
+    ./_git-cli.nix
   ]
   ++ lib.optionals (platform == "nixos") [
     ./_blender-mcp.nix
