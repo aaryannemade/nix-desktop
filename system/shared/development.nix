@@ -14,14 +14,4 @@
     enable = true;
     flake = "${homeDirectory}/nix-desktop";
   };
-
-  # Binary cache for devenv, so `devenv shell` fetches its tooling instead of
-  # building it. Also set at system level because flake nixConfig only applies
-  # to interactive nix commands.
-  nix.settings = {
-    substituters = [ "https://devenv.cachix.org" ];
-    trusted-public-keys = [
-      "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-    ];
-  };
 }

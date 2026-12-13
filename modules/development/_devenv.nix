@@ -5,7 +5,7 @@
 # - `devenv` CLI for `devenv init`, `devenv shell` and `devenv up`.
 # - direnv + nix-direnv so a project's `.envrc` (`use devenv`) activates its
 #   environment on `cd`. The zsh hook comes from Home Manager's zsh integration.
-# - The devenv binary cache is configured in system/shared/development.nix.
+# - The devenv binary cache is configured in flake.nix (nixConfig).
 {
   home.packages = [ pkgs.devenv ];
 

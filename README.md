@@ -59,8 +59,8 @@ control where it loads.
 ### Development environments (devenv)
 
 `modules/development/_devenv.nix` installs [devenv](https://devenv.sh) plus
-direnv with nix-direnv on every host, and the devenv binary cache is enabled in
-`system/shared/development.nix`. In a project:
+direnv with nix-direnv on every host. The devenv binary cache is listed in the
+`nixConfig` of `flake.nix` with the other substituters. In a project:
 
 ```sh
 devenv init        # creates devenv.nix, devenv.yaml and .envrc
