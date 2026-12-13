@@ -66,6 +66,7 @@ in
     };
 
     shellAliases = {
+      nix = "rom";
       cat = "bat";
       cd = "z";
       c = "clear";
