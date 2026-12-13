@@ -128,6 +128,15 @@ in
         WAYLAND_DISPLAY=$display noctalia msg $cmd
       }
 
+      # nom is only a drop-in for these three subcommands; everything else
+      # (eval, flake, run, ...) goes to the real nix.
+      function nix() {
+        case "$1" in
+          build|shell|develop) nom "$@" ;;
+          *) command nix "$@" ;;
+        esac
+      }
+
       # vpn-browser in the background (services/vpn-browser). Same arguments
       # as `vb`, e.g. `vbg de`, `vbg --country Japan --persistence`. `&!`
       # disowns it, so closing the terminal doesn't kill the browser. Output
