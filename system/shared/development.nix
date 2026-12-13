@@ -6,6 +6,5 @@
     neovim
     podman-compose
     podman-tui
-    rom
   ];
 }
