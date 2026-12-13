@@ -5,7 +5,6 @@
     # shared (all platforms)
   ]
   ++ lib.optionals (platform == "nixos") [
-    ./_affine.nix
   ]
   ++ lib.optionals (platform == "wsl") [
   ]

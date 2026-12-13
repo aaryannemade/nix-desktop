@@ -102,11 +102,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    affine = {
-      url = "git+https://git.hellish.dev/nix-flakes/affine-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
