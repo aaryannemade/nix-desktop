@@ -56,6 +56,18 @@ the implementation in a `_name.nix` file and list it from the category file
 (for example `modules/ai/ai.nix`), usually inside a `platform` check, so you
 control where it loads.
 
+### Development environments (devenv)
+
+`modules/development/_devenv.nix` installs [devenv](https://devenv.sh) plus
+direnv with nix-direnv on every host. The devenv binary cache is listed in the
+`nixConfig` of `flake.nix` with the other substituters. In a project:
+
+```sh
+devenv init        # creates devenv.nix, devenv.yaml and .envrc
+direnv allow       # activates the environment whenever you cd into the project
+devenv shell       # or enter it manually
+```
+
 ### Unfree packages
 
 Do not set `allowUnfree`. Add the package name next to the package instead:
