@@ -78,6 +78,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    kaneo-nix = {
+      url = "git+https://git.hellish.dev/nix-flakes/kaneo-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     opencode-basic-memory = {
       url = "git+https://git.hellish.dev/adg/opencode-basic-memory?ref=release";
       inputs.nixpkgs.follows = "nixpkgs";
