@@ -674,6 +674,27 @@
         "url": "https://git.hellish.dev/nix-flakes/opencode-nix"
       }
     },
+    "opencode-basic-memory": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797499985,
+        "narHash": "sha256-TMl1Tee2R3SPD+Yt/hseZqaLYCT74IVrZyHHTAQ9+0c=",
+        "ref": "release",
+        "rev": "12c8633369b52d920a373d3c7a3db69751096d22",
+        "revCount": 28,
+        "type": "git",
+        "url": "https://git.hellish.dev/adg/opencode-basic-memory"
+      },
+      "original": {
+        "ref": "release",
+        "type": "git",
+        "url": "https://git.hellish.dev/adg/opencode-basic-memory"
+      }
+    },
     "opendeck-nix": {
       "inputs": {
         "nixpkgs": "nixpkgs_6"
@@ -742,6 +763,7 @@
         "nvf": "nvf",
         "ohmyzsh": "ohmyzsh",
         "opencode": "opencode",
+        "opencode-basic-memory": "opencode-basic-memory",
         "opendeck-nix": "opendeck-nix",
         "rex": "rex",
         "skills-hub": "skills-hub"

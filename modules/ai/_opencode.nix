@@ -79,6 +79,20 @@ in
       # opencode-claude-auth 3.x is the V2 build (2.2.1 was the last for V1).
       plugins = [
         "opencode-claude-auth@latest"
+        {
+          package = "${inputs.opencode-basic-memory.packages.${pkgs.stdenv.hostPlatform.system}.default}";
+          options = {
+            backend = {
+              type = "opencode-mcp";
+              server = "hellish-dev";
+            };
+            projects = {
+              "~/nix-desktop" = "Homelab";
+              "~/Projects/**" = "Development";
+            };
+            defaultProject = "main";
+          };
+        }
       ];
       model = "anthropic/opus5.5";
       update = "disable";
