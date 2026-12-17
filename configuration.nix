@@ -15,7 +15,7 @@
   time.timeZone = lib.mkDefault "Asia/Calcutta";
 
   # Rebuild this host from the checkout in ~/nix-desktop.
-  programs.zsh.shellAliases.nrs = "nh os switch ~/nix-desktop#${hostname}";
+  programs.zsh.shellAliases.nrs = "nh os switch --accept-flake-config ~/nix-desktop#${hostname}";
 
   # Clear temporary files on every boot.
   boot.tmp.cleanOnBoot = true;
