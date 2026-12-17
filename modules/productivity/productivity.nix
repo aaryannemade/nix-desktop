@@ -3,6 +3,7 @@
 {
   imports = [
     # shared (all platforms)
+    ./_kaneo.nix
   ]
   ++ lib.optionals (platform == "nixos") [
   ]
