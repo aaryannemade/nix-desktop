@@ -76,9 +76,11 @@ in
 
     xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
-      # opencode-claude-auth 3.x is the V2 build (2.2.1 was the last for V1).
+      # Multi-account Claude Pro/Max OAuth. The package ships separate v1/v2
+      # entries; v2 picks up ./server and ./tui itself, so no cli.json entry.
+      # Accounts live in ~/.config/opencode/anthropic-accounts.json.
       plugins = [
-        "opencode-claude-auth@latest"
+        "opencode-anthropic-fix@latest"
         {
           package = "${inputs.opencode-basic-memory.packages.${pkgs.stdenv.hostPlatform.system}.default}";
           options = {
