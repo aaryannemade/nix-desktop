@@ -16,7 +16,6 @@
     tree-sitter
     gcc
     luarocks
-    lazygit
     trash-cli
     glib
 

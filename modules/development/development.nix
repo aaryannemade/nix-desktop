@@ -9,6 +9,7 @@
     ./_herdr.nix
     ./_neovim-config.nix
     ./_git-cli.nix
+    ./_lazygit.nix
   ]
   ++ lib.optionals (platform == "nixos") [
     ./_blender-mcp.nix
