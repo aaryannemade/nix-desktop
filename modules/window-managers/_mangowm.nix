@@ -195,7 +195,7 @@ in
       # ─── Trackpad ─────────────────────────────────────────────────────────────────
       # (requires relogin to apply)
       disable_trackpad = 0;
-      tap_to_click = 1;
+      tap_to_click = 0;
       tap_and_drag = 1;
       drag_lock = 1;
       trackpad_natural_scrolling = 1;
