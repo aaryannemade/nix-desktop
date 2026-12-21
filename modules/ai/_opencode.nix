@@ -99,7 +99,7 @@ in
       model = "anthropic/opus5.5";
       update = "disable";
       agents = {
-        title.model = "deepseek/deepseek-v4-pro";
+        title.model = "deepseek/deepseek-v4.1-flash-1214";
       };
       permissions = [
         {

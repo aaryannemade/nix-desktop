@@ -700,11 +700,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796882454,
-        "narHash": "sha256-7blyHLK4yrod6P1CC0Gi1KtzNu5nbO4zUJD0qtPFx6U=",
+        "lastModified": 1797832855,
+        "narHash": "sha256-NCFj7lOf2x++9A25IyZzvkHwhpHi0AD36NUfARuXLOI=",
         "ref": "refs/heads/main",
-        "rev": "3f35bf4b518ed4b05d1358005a189da4f2085b84",
-        "revCount": 20,
+        "rev": "1d30d1985cf8ba890ab1a039a6553a9bf6963fa1",
+        "revCount": 24,
         "type": "git",
         "url": "https://git.hellish.dev/nix-flakes/opencode-nix"
       },
