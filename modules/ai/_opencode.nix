@@ -96,7 +96,7 @@ in
           };
         }
       ];
-      model = "anthropic/opus5.5";
+      model = "anthropic/opus5.6";
       update = "disable";
       agents = {
         title.model = "deepseek/deepseek-v4.1-flash-1214";
