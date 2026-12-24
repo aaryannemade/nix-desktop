@@ -7,7 +7,7 @@
 let
   servicesByPlatform = {
     nixos = [
-      ./vpn-browser
+      ./vpn-browser.nix
     ];
     wsl = [ ];
     darwin = [ ];

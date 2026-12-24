@@ -112,6 +112,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    vpn-browser = {
+      url = "git+https://git.hellish.dev/nix-flakes/vpn-browser?ref=latest";
+    };
+
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";

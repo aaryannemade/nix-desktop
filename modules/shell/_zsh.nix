@@ -136,19 +136,6 @@ in
           *) command nix "$@" ;;
         esac
       }
-
-      # vpn-browser in the background (services/vpn-browser). Same arguments
-      # as `vb`, e.g. `vbg de`, `vbg --country Japan --persistence`. `&!`
-      # disowns it, so closing the terminal doesn't kill the browser. Output
-      # goes to a per-launch log; launch errors also show as notifications.
-      function vbg() {
-        (( $# )) || { vpn-browser --help; return 1; }
-        local logdir="${config.xdg.stateHome}/vpn-browser"
-        local log="$logdir/''${1//[^a-zA-Z0-9_.-]/_}.log"
-        mkdir -p "$logdir"
-        nohup vpn-browser "$@" >"$log" 2>&1 &!
-        print "vpn-browser started in background (log: $log)"
-      }
     '';
   };
 }
