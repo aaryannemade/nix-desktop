@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792594212,
-        "narHash": "sha256-XWx3R/AIeYdyZ3guuZVNqirEUPPpehICrIRV3VabR+U=",
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
         "owner": "Kyure-A",
         "repo": "agent-skills-nix",
-        "rev": "f48aa227f3d157ae3abda12cd9c4ab867f400419",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
         "type": "github"
       },
       "original": {
@@ -44,11 +44,11 @@
     "anthropic-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1793215238,
-        "narHash": "sha256-MkCOANBAqCc1WmNf7S8PsyAphGJAIzEXGyCm8RrCR9M=",
+        "lastModified": 1797968997,
+        "narHash": "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=",
         "owner": "anthropics",
         "repo": "skills",
-        "rev": "ca45fc496a3436251f191354091d557da31c15b5",
+        "rev": "719bc4d770751e89b8937629f83a2f87bcdef070",
         "type": "github"
       },
       "original": {
@@ -60,11 +60,11 @@
     "basic-memory": {
       "flake": false,
       "locked": {
-        "lastModified": 1796770290,
-        "narHash": "sha256-yGjure/R14+TZConB7wCzzQPtvrb42DjWTU3G5SryT4=",
+        "lastModified": 1798070177,
+        "narHash": "sha256-ejt+99h6BJP9qbseD1Y3xzl4YJqixLR9hPuR5x1nHqs=",
         "owner": "basicmachines-co",
         "repo": "basic-memory",
-        "rev": "ad3694e01e547f50ec50cec477b377933471f281",
+        "rev": "b8d4b54288150e5e25bf37fca38872ebbb981655",
         "type": "github"
       },
       "original": {
@@ -97,11 +97,11 @@
     "caveman": {
       "flake": false,
       "locked": {
-        "lastModified": 1793595589,
-        "narHash": "sha256-DFS9Xp9msSFF4WwdPd9RdghjBzc0x4yVomM6nxQWPKw=",
+        "lastModified": 1797996518,
+        "narHash": "sha256-I+2vZbJu/HXtbxy3pHch7eIymKoi3QxZ5zzUNmxBcTQ=",
         "owner": "JuliusBrussee",
         "repo": "caveman",
-        "rev": "2e068f735253cce28256744804785f01887d9646",
+        "rev": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
         "type": "github"
       },
       "original": {
@@ -865,11 +865,11 @@
         "playwright-skill": "playwright-skill"
       },
       "locked": {
-        "lastModified": 1796929754,
-        "narHash": "sha256-mHTYEWGt8XaVpWKF8uz9LRY0ds67N9DWA29+ucUdE+U=",
+        "lastModified": 1798091254,
+        "narHash": "sha256-f6OhaWxZf5A+m5ccw+IsNMx3XTNq7Cf4rlr44w17x4s=",
         "ref": "refs/heads/master",
-        "rev": "0e5fee43287516ef8ac962dab1f8a468a7350677",
-        "revCount": 8,
+        "rev": "8cac790812d7bc8dda3a5820bb412548c3543a82",
+        "revCount": 11,
         "type": "git",
         "url": "https://git.hellish.dev/adg/agent-skills"
       },
