@@ -4,6 +4,7 @@
   imports = [
     # shared (all platforms)
     ./_devenv.nix
+    ./_justfile.nix
     ./_git-config.nix
     ./_hellish-mcp.nix
     ./_herdr.nix
