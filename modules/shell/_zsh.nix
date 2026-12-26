@@ -18,6 +18,7 @@ let
 in
 {
   imports = [
+    ./wrappers/caffeine.nix
     ./wrappers/rsync.nix
   ];
 
@@ -102,31 +103,6 @@ in
 
       zle -N __zoxide_fzf
       bindkey '^g' __zoxide_fzf
-
-      # Toggle noctalia's caffeine (idle inhibitor), e.g. before leaving an SSH
-      # session running. Over SSH WAYLAND_DISPLAY is unset, so point the client
-      # at whichever noctalia IPC socket exists (noctalia-<display>.sock).
-      function caffeine() {
-        local cmd
-        case "$1" in
-          -e|--enable|on) cmd=caffeine-enable ;;
-          -d|--disable|off) cmd=caffeine-disable ;;
-          -t|--toggle) cmd=caffeine-toggle ;;
-          *)
-            print -u2 "usage: caffeine --enable|--disable|--toggle"
-            return 1
-            ;;
-        esac
-        (( $+commands[noctalia] )) || { print -u2 "caffeine: noctalia not found"; return 1; }
-        local display=$WAYLAND_DISPLAY
-        if [[ -z "$display" ]]; then
-          local sock=( "''${XDG_RUNTIME_DIR:-/tmp}"/noctalia-wayland-*.sock(N[1]) )
-          (( $#sock )) || { print -u2 "caffeine: noctalia is not running"; return 1; }
-          display=''${''${sock:t}#noctalia-}
-          display=''${display%.sock}
-        fi
-        WAYLAND_DISPLAY=$display noctalia msg $cmd
-      }
 
       # nom is only a drop-in for these three subcommands; everything else
       # (eval, flake, run, ...) goes to the real nix.
