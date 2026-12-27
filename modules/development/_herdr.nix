@@ -210,7 +210,7 @@ in
       # chords. ctrl+alt is largely unused by terminals and pane programs.
       new_tab = [
         "prefix+c"
-        "ctrl+alt+c"
+        "ctrl+alt+n"
       ];
       next_tab = [
         "prefix+n"
