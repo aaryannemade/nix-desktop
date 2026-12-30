@@ -40,7 +40,11 @@
     # 595 turn the notifiers on by default.
     moduleParams.nvidia.NVreg_UseKernelSuspendNotifiers = 0;
 
-    open = true;
+    # The GPU firmware (GSP) hangs on resume with 620.85.02 (Xid 119), leaving
+    # the monitors dark until a reboot. Only the closed module can run without it.
+    # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1371
+    open = false;
+    moduleParams.nvidia.NVreg_EnableGpuFirmware = 0;
     nvidiaSettings = true;
 
     # Latest stable (production) branch from the kernel package set, i.e. the
