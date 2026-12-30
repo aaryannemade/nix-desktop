@@ -1,4 +1,4 @@
-{ pkgs, unstablePkgs, ... }:
+{ pkgs, ... }:
 
 {
   # CoolerControl: fan/temp control. Needs I2C exposed plus the nct6775 Nuvoton
@@ -25,6 +25,5 @@
     liquidctl # Needed for CoolerControl
     openrgb-with-all-plugins
     ethtool # Check Wake-on-LAN state: sudo ethtool eno1 | grep Wake-on
-    unstablePkgs.herdr-core # Needed by the Herdr mobile app, which connects over SSH
   ];
 }
