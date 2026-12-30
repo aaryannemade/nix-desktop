@@ -89,8 +89,9 @@ in
               server = "hellish-dev";
             };
             projects = {
-              "~/nix-desktop" = "Homelab";
+              "~/nix-desktop" = "Development";
               "~/Projects/**" = "Development";
+              "~/Projects/homelab/**" = "Homelab";
             };
             defaultProject = "main";
           };
