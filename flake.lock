@@ -402,6 +402,27 @@
         "url": "https://git.hellish.dev/nix-flakes/kaneo-nix"
       }
     },
+    "librewolf": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798622564,
+        "narHash": "sha256-I/xyqKUiAki4U4mjQgafjTG+mN7c3WCijFMo8YbiuuA=",
+        "ref": "latest",
+        "rev": "577027bb738f133e565b6f321c5cda747e715568",
+        "revCount": 16,
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/librewolf"
+      },
+      "original": {
+        "ref": "latest",
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/librewolf"
+      }
+    },
     "mangowm": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -810,6 +831,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "kaneo-nix": "kaneo-nix",
+        "librewolf": "librewolf",
         "mangowm": "mangowm",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixos-wsl": "nixos-wsl",

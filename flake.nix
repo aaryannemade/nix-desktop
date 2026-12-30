@@ -116,6 +116,11 @@
       url = "git+https://git.hellish.dev/nix-flakes/vpn-browser?ref=latest";
     };
 
+    librewolf = {
+      url = "git+https://git.hellish.dev/nix-flakes/librewolf?ref=latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
