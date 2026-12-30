@@ -28,5 +28,6 @@
   # Devices that can SSH in.
   users.users.${username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDp+KNXbUwJdMqzAU52ESUCupw5JkHooDtMrZtyZ+O4 termius-ipad"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9QcemP2FeTeKIefZs5frM3chadwUoUVqe5JbRf2775 rex@iPad"
   ];
 }
