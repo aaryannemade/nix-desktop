@@ -3,7 +3,6 @@
 {
   imports = [
     # shared (all platforms)
-    ./_claude.nix
     ./_opencode.nix
     ./_skills.nix
   ]
