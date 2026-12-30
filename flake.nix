@@ -89,7 +89,7 @@
     };
 
     helium = {
-      url = "github:AlvaroParker/helium-nix";
+      url = "git+https://git.hellish.dev/nix-flakes/helium?ref=latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
