@@ -1,4 +1,4 @@
-{ ... }:
+{ username, ... }:
 
 {
   imports = [
@@ -24,4 +24,9 @@
   # suspend to SSH in. Global NM default, so it also applies to the
   # auto-created "Wired connection 1" profile. MAC: 04:d4:c4:54:87:75
   networking.networkmanager.settings.connection."ethernet.wake-on-lan" = "magic";
+
+  # Devices that can SSH in.
+  users.users.${username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDp+KNXbUwJdMqzAU52ESUCupw5JkHooDtMrZtyZ+O4 termius-ipad"
+  ];
 }
