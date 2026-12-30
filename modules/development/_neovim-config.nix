@@ -436,7 +436,49 @@
 
       luaConfigPost = ''
         -- LazyVim editor defaults that depend on runtime state.
-        vim.opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
+        vim.opt.clipboard = "unnamedplus"
+
+        -- Over SSH and in Herdr, also send yanks through the terminal (OSC 52) so
+        -- they reach the clipboard of the machine in use. Herdr panes started at
+        -- the desk have no SSH_CONNECTION, even when attached to remotely.
+        -- Terminals rarely allow reading the clipboard this way, so pasting uses
+        -- the local clipboard, or the last yank when there is none.
+        if vim.env.HERDR_ENV or vim.env.SSH_CONNECTION then
+          local osc52 = require("vim.ui.clipboard.osc52")
+          local wayland = vim.env.WAYLAND_DISPLAY ~= nil and vim.fn.executable("wl-copy") == 1
+          local last = { { "" }, "v" }
+
+          local function copy(lines, regtype)
+            last = { lines, regtype }
+            osc52.copy("+")(lines)
+            if wayland then
+              -- wl-copy keeps running in the background, so don't wait on its output.
+              vim.system({ "wl-copy", "--type", "text/plain" }, {
+                stdin = table.concat(lines, "\n"),
+                stdout = false,
+                stderr = false,
+              }):wait(1000)
+            end
+          end
+
+          local function paste()
+            if not wayland then
+              return last
+            end
+            local text = vim.system({ "wl-paste", "--no-newline", "--type", "text" }, { text = true }):wait(1000).stdout or ""
+            if text == table.concat(last[1], "\n") then
+              return last
+            end
+            return vim.split(text, "\n")
+          end
+
+          vim.g.clipboard = {
+            name = "osc52",
+            copy = { ["+"] = copy, ["*"] = copy },
+            paste = { ["+"] = paste, ["*"] = paste },
+          }
+        end
+
         vim.opt.fillchars = {
           foldopen = "",
           foldclose = "",
