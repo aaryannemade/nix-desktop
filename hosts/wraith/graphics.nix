@@ -36,6 +36,9 @@
     # re-acquires and re-modesets every output on resume; with the kernel
     # notifiers a monitor intermittently stayed dark ("Failed to disable CRTC").
     powerManagement.kernelSuspendNotifier = false;
+    # The option above only leaves the parameter unset, and drivers newer than
+    # 595 turn the notifiers on by default.
+    moduleParams.nvidia.NVreg_UseKernelSuspendNotifiers = 0;
 
     open = true;
     nvidiaSettings = true;
