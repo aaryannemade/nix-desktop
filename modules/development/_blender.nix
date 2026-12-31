@@ -3,7 +3,10 @@
 {
   imports = [ inputs.blender.homeModules.default ];
 
-  services.blender.enable = true;
+  services.blender = {
+    enable = true;
+    cyclesDevice = "OPTIX";
+  };
 
   my.opencode.mcp.blender = {
     type = "local";
