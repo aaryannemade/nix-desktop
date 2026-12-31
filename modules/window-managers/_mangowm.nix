@@ -166,8 +166,7 @@ in
 
       # ─── Overview ─────────────────────────────────────────────────────────────────
       hotarea_size = 10;
-      enable_hotarea = 1;
-      hotarea_corner = 3;
+      hotarea_bottom_right = "toggleoverview";
       overview_gap_inner = 5;
       overview_gap_outer = 30;
 
