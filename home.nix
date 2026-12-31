@@ -13,9 +13,12 @@
     (import-tree ./modules)
   ];
 
-  home.username = username;
-  home.homeDirectory = homeDirectory;
-  home.stateVersion = "25.05";
+  home = {
+
+    username = username;
+    homeDirectory = homeDirectory;
+    stateVersion = "25.05";
+  };
 
   # Create standard home directories on activation.
   xdg = lib.mkIf (platform != "darwin") {
