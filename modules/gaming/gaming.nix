@@ -9,6 +9,7 @@
     ./_heroic-launcher.nix
     ./_mangohud.nix
     ./_proton.nix
+    ./_steam-library.nix
   ]
   ++ lib.optionals (platform == "wsl") [
   ]
