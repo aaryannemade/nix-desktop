@@ -4,7 +4,7 @@
 }:
 
 # Host hardware/driver config only. CUDA userspace features (cuda_* unfree,
-# btop/blender/obs overrides, caches, ollama-cuda) and the btop iGPU perf wrapper
+# btop/obs overrides, caches, ollama-cuda) and the btop iGPU perf wrapper
 # live in ./overrides.nix.
 {
   # NVIDIA driver unfree allowances belong with the GPU hardware config.
