@@ -57,6 +57,27 @@
         "type": "github"
       }
     },
+    "bambu-studio": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798781832,
+        "narHash": "sha256-53hqcQMkZjPLPqmykmfX8Wk1AKuPTQms0O4AZ60JjUk=",
+        "ref": "latest",
+        "rev": "4ff3095f8385da523069edf4b5819c2b2d287c29",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/bambu-studio"
+      },
+      "original": {
+        "ref": "latest",
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/bambu-studio"
+      }
+    },
     "basic-memory": {
       "flake": false,
       "locked": {
@@ -741,6 +762,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "bambu-studio": "bambu-studio",
         "blender": "blender",
         "helium": "helium",
         "herdr": "herdr",

@@ -6,6 +6,7 @@
   ]
   ++ lib.optionals (platform == "nixos") [
     ./_kdenlive.nix
+    ./_bambu-studio.nix
   ]
   ++ lib.optionals (platform == "wsl") [
   ]
