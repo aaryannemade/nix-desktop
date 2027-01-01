@@ -6,9 +6,7 @@
 # `platform` is set per-host in hosts/default.nix.
 let
   servicesByPlatform = {
-    nixos = [
-      ./vpn-browser.nix
-    ];
+    nixos = [ ];
     wsl = [ ];
     darwin = [ ];
   };

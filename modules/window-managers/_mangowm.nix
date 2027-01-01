@@ -17,7 +17,7 @@ let
       while true; do
         mmsg watch all-clients |
           jq --unbuffered -r '.clients[]
-            | select(.appid == "librewolf"
+            | select(.appid | startswith("librewolf"))
                 and (.title | startswith("Extension: (Bitwarden Password Manager)"))
                 and (.is_floating | not))
             | .id' |

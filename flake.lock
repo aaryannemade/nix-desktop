@@ -374,14 +374,15 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "vpn-browser": "vpn-browser"
       },
       "locked": {
-        "lastModified": 1798622564,
-        "narHash": "sha256-I/xyqKUiAki4U4mjQgafjTG+mN7c3WCijFMo8YbiuuA=",
+        "lastModified": 1798803986,
+        "narHash": "sha256-Dt8ycxW3z2q+xvrnMuHtizwSOom0ME33zmDEoYb7vz8=",
         "ref": "latest",
-        "rev": "577027bb738f133e565b6f321c5cda747e715568",
-        "revCount": 16,
+        "rev": "4c92df1c99a1ca61ee805bfb3a6740e422c992bc",
+        "revCount": 24,
         "type": "git",
         "url": "https://git.hellish.dev/nix-flakes/librewolf"
       },
@@ -783,7 +784,7 @@
         "opendeck-nix": "opendeck-nix",
         "rex": "rex",
         "skills-hub": "skills-hub",
-        "vpn-browser": "vpn-browser"
+        "vpn-browser": "vpn-browser_2"
       }
     },
     "rust-overlay": {
@@ -901,6 +902,23 @@
       }
     },
     "vpn-browser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798351451,
+        "narHash": "sha256-mhpJB0rFYIlQVb3moUPnj9v+VnhUDauPL1UwJVwZ608=",
+        "ref": "latest",
+        "rev": "94079516e38507ffbbe583c5d2dce71b586b7d5c",
+        "revCount": 22,
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/vpn-browser"
+      },
+      "original": {
+        "ref": "latest",
+        "type": "git",
+        "url": "https://git.hellish.dev/nix-flakes/vpn-browser"
+      }
+    },
+    "vpn-browser_2": {
       "inputs": {
         "nixpkgs": "nixpkgs_6"
       },

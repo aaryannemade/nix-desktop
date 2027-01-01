@@ -4,7 +4,14 @@
   imports = [ inputs.librewolf.homeModules.default ];
 
   # Runs in a rootless Podman container. Data: ~/.local/state/librewolf-container
-  services.librewolf.enable = true;
+  services.librewolf = {
+    enable = true;
+
+    vpn = {
+      wireguardKeyFile = "/run/secrets/network/protonvpn-wg";
+      default = "de#14";
+    };
+  };
 
   home.sessionVariables.BROWSER = "librewolf";
 

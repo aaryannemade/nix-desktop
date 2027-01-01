@@ -9,6 +9,8 @@
   boot.kernelModules = [
     "i2c-dev"
     "nct6775"
+    "tun"
+    "wireguard"
   ];
 
   services.hardware.openrgb = {
